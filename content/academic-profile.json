@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=a571b13c70a1",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=55b33f1ddfd4",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -93,7 +93,8 @@
     },
     {
       "id": "chiral-involutive-categories",
-      "websiteOnly": true,
+      "url": "/papers/chiral-involutive-categories-draft.pdf",
+      "resourceLabel": "Draft (PDF)",
       "title": "Chiral Involutive Categories and Dagger Linearly Distributive Categories",
       "authors": "Robin Cockett, Durgesh Kumar, and Priyaa Varshinee Srinivasan",
       "status": "In preparation for Quantum Physics and Logic (QPL) 2027."

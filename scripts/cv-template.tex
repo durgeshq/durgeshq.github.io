@@ -3,7 +3,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{times}
 \usepackage[margin=50.6bp,footskip=30.1bp]{geometry}
-\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{CVLink}{HTML}{195FA5}
+\usepackage[unicode,colorlinks=true,allcolors=CVLink,pdfborder={0 0 0}]{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
 \pdfsuppressptexinfo=15
@@ -18,10 +20,17 @@
 \widowpenalty=10000
 
 % Small capitals at the left margin. Each entry and its details have their own inset.
+\newcommand{\sectiongap}{4.9bp}
+\newcommand{\entrygap}{2bp}
+\newcommand{\cvpagebreak}{%
+  \newpage
+  \renewcommand{\sectiongap}{6.4bp}%
+  \renewcommand{\entrygap}{3.4bp}%
+}
 \newcommand{\cvtitle}[1]{\noindent\makebox[\linewidth][c]{\Large\scshape Curriculum Vit\ae{} -- #1}\par\vspace{-2bp}}
-\newcommand{\cvsection}[1]{\par\addvspace{6.4bp}\textsc{#1}\par\nobreak\vspace{3.1bp}}
-\newcommand{\field}[2]{\par\begingroup\leftskip=27bp\makebox[66bp][l]{\textbf{#1:}}#2\par\endgroup\vspace{3bp}}
-\newcommand{\entry}[2]{\par\addvspace{3.4bp}\begingroup\leftskip=27bp\textbf{#1}\hfill\mbox{\textit{#2}}\par\endgroup\nobreak}
+\newcommand{\cvsection}[1]{\par\addvspace{\sectiongap}\textsc{#1}\par\nobreak\vspace{3.1bp}}
+\newcommand{\field}[2]{\par\begingroup\leftskip=27bp\makebox[66bp][l]{\textbf{#1:}}#2\par\endgroup\vspace{2.5bp}}
+\newcommand{\entry}[2]{\par\addvspace{\entrygap}\begingroup\leftskip=27bp\textbf{#1}\hfill\mbox{\textit{#2}}\par\endgroup\nobreak}
 \newcommand{\detail}[1]{\par\begingroup\leftskip=36.8bp #1\par\endgroup}
 \newcommand{\textrow}[1]{\par\begingroup\leftskip=27bp #1\par\endgroup}
 \newcommand{\paper}[2]{\par\begingroup\leftskip=45bp\leavevmode\llap{\makebox[18bp][l]{[#1]}}#2\par\endgroup}

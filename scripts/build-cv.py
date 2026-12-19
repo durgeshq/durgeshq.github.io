@@ -97,10 +97,15 @@ def entries(data):
     section('Publications')
     papers = [p for p in data['publications'] if not p.get('websiteOnly')]
     for i, paper in enumerate(papers, 1):
-        title = link(paper['title'], paper['url'])
-        venue = link(paper['venue'], paper['venueUrl'])
-        add('paper', i, tex(paper['authors']) + ', “' + title + '.” ' +
-            r'Accepted to \textit{' + venue + '}, ' + tex(paper['cvVenueDetails']))
+        title = link(paper['title'], urljoin(p['siteUrl'], paper['url']))
+        if paper.get('venueUrl') and paper.get('cvVenueDetails'):
+            venue = link(paper['venue'], paper['venueUrl'])
+            status = r'Accepted to \textit{' + venue + '}, ' + tex(paper['cvVenueDetails'])
+        else:
+            status = tex(paper['status'])
+        if i > 1:
+            lines.append(r'\vspace{2.5bp}')
+        add('paper', i, tex(paper['authors']) + ', “' + title + '.” ' + status)
 
     section('Master’s Thesis')
     item(link(thesis['title'], thesis['url']), thesis['year'],
@@ -110,7 +115,7 @@ def entries(data):
     section('Research in Progress')
     add('textrow', tex(data['cvResearchInProgress']))
 
-    lines.append(r'\newpage')
+    lines.append(r'\cvpagebreak')
     section('Teaching Experience')
     add('entry', tex(data['teachingRole'] + ', ' + data['teachingInstitution']), '')
     for t in data['teaching']:

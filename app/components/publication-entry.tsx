@@ -16,7 +16,7 @@ export function PublicationEntry({
       <p className="publication-summary">{paper.status}</p>
       {(paper.url || paper.venueUrl) && (
         <p className="resource-links">
-          {paper.url && <a href={paper.url}>Paper</a>}
+          {paper.url && <a href={paper.url}>{paper.resourceLabel ?? "Paper"}</a>}
           {paper.venueUrl && <a href={paper.venueUrl}>Conference listing</a>}
         </p>
       )}

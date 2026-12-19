@@ -29,10 +29,11 @@ Open the local address printed by the server.
 - `app/talks/page.tsx`: talks and posters, including the FMCS 2025/2024 slide links, Alberta Mathematical Dialogues slides, and Quantum Horizons poster download. Material links come from each talk's `links` array in the shared JSON and consistently use **Slides (PDF)** or **Poster (PDF)**. Apply this convention to future entries too.
 - `app/math-ai/page.tsx` and the last section of the CV share the three paragraphs in `mathAi`. The website adds the January and February 2027 programmes. In the CV, AFFINE and Iliad appear only in Research Experience.
 - `public/cv/durgesh-kumar-cv.pdf` is the downloadable two-page academic CV. All site links use `profile.cvUrl` with the first 12 characters of the PDF’s SHA-256 hash as the version.
+- `public/papers/chiral-involutive-categories-draft.pdf` is the QPL 2027 draft linked from the CV, About and Publications. A later revision can replace this file without changing the link.
 - `public/thesis/durgesh-kumar-msc-thesis.pdf`: thesis from the university-hosted public copy.
 - `public/posters/quantum-horizons-2025.pdf`: supplied International Quantum Horizons Symposium poster, preserved unchanged.
 - `public/slides/alberta-mathematical-dialogues-2025.pdf`: supplied Alberta Mathematical Dialogues 2025 slides, preserved unchanged.
-- `scripts/build-cv.py` builds the CV with `scripts/cv-template.tex` and the shared JSON. Website-only manuscripts stay on the site. The master’s thesis has its own CV section.
+- `scripts/build-cv.py` builds the CV with `scripts/cv-template.tex` and the shared JSON. The CV uses absolute links to publication files and keeps the master’s thesis in its own section.
 - `public/images/durgesh-kumar-headshot.png`: approved square headshot, displayed centered without zoom in a circular frame beside About text; clicking it opens the full image. The original photograph is preserved as `public/images/durgesh-kumar-outdoors.jpg`. A linked graduation-cap icon for Google Scholar appears directly beneath the photograph.
 - `app/globals.css`: typography, colors, responsive layout, and portrait framing.
 
@@ -40,14 +41,14 @@ The website uses the original September 11 palette: white background, #171717 ma
 
 The original CV is preserved outside the project. The revised PDF is also delivered under `output/pdf/` (ignored by Git). The downloadable copy under `public/cv/` is included in the website export.
 
-The CV requires Python 3 and pdfLaTeX with Times, geometry and hyperref (included in MacTeX and full TeX Live). To rebuild it, run the following commands.
+The CV requires Python 3 and pdfLaTeX with Times, geometry, xcolor and hyperref (included in MacTeX and full TeX Live). To rebuild it, run the following commands.
 
 ```sh
 python3 scripts/build-cv.py --data content/academic-profile.json --output output/pdf/durgesh-kumar-cv.pdf
 cp output/pdf/durgesh-kumar-cv.pdf public/cv/durgesh-kumar-cv.pdf
 ```
 
-After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check both pages and their links. The CV uses small-cap headings, indented entries, italic dates and centered page numbers. Links are black with no visible borders or underlines. The site uses `profile.siteUrl` to turn local links into absolute URLs in the PDF.
+After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check both pages and their links. The CV uses small-cap headings, indented entries, italic dates and centered page numbers. Clickable text is blue (#195FA5) with no borders or underlines. All other text stays black. The site uses `profile.siteUrl` to turn local links into absolute URLs in the PDF.
 
 ## GitHub Pages
 
