@@ -99,11 +99,10 @@ def entries(data):
     papers = [p for p in data['publications'] if not p.get('websiteOnly')]
     for i, paper in enumerate(papers, 1):
         title = link(paper['title'], urljoin(p['siteUrl'], paper['url']))
-        if paper.get('venueUrl') and paper.get('cvVenueDetails'):
+        status = tex(paper['status'])
+        if paper.get('venue') and paper.get('venueUrl'):
             venue = link(paper['venue'], paper['venueUrl'])
-            status = r'Accepted to \textit{' + venue + '}, ' + tex(paper['cvVenueDetails'])
-        else:
-            status = tex(paper['status'])
+            status = status.replace(tex(paper['venue']), r'\textit{' + venue + '}', 1)
         if i > 1:
             lines.append(r'\vspace{3.5bp}')
         label = paper.get('statusLabel')

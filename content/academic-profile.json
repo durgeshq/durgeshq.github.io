@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=c76e59ccbabb",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=299f9972ab1f",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -93,8 +93,7 @@
       "venue": "Applied Category Theory (ACT) 2026",
       "url": "https://arxiv.org/abs/2603.27614",
       "venueUrl": "https://actconf2026.github.io/accepted.html",
-      "cvVenueDetails": "Tallinn, Estonia, July 2026.",
-      "status": "Accepted to the 9th International Conference on Applied Category Theory, Tallinn, Estonia, July 2026."
+      "status": "Accepted to the 9th International Conference on Applied Category Theory (ACT) 2026, Tallinn, Estonia, Jul 2026."
     },
     {
       "id": "chiral-involutive-categories",
