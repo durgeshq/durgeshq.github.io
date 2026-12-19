@@ -35,7 +35,7 @@ export default function MathAiPage() {
             {mathAiOngoing.map((entry, entryIndex) => (
               <Fragment key={entry.id}>
                 {entryIndex > 0 && " "}
-                {entry.parts.map((part, index) => part.href
+                {entry.parts.map((part, index) => "href" in part && part.href
                   ? <a key={index} href={part.href}>{part.text}</a>
                   : part.text)}
               </Fragment>

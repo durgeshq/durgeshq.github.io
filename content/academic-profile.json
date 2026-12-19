@@ -362,7 +362,12 @@
       "title": "what's my sheaf?",
       "url": "https://durgeshq.github.io/sheaf/",
       "description": "A global section calculator for empirical models based on Abramsky and Brandenburger’s sheaf-theoretic formalism of contextuality.",
-      "links": []
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/durgeshq/sheaf"
+        }
+      ]
     }
   ],
   "mathAiOngoing": [
@@ -385,17 +390,7 @@
     {
       "id": "ai4gr",
       "parts": [
-        { "text": "We also have an ongoing project on formalising some results in mathematical general relativity in Lean (" },
-        {
-          "text": "repository",
-          "href": "https://github.com/durgeshcats661-collab/AI4GR"
-        },
-        { "text": "), and a project exploring some computational evidence in the Indus script (" },
-        {
-          "text": "repository",
-          "href": "https://github.com/durgeshcats661-collab/indus-script-research"
-        },
-        { "text": ")." }
+        { "text": "We also have an ongoing project on formalising some results in mathematical general relativity in Lean, and a project exploring some computational evidence in the Indus script." }
       ]
     }
   ],
