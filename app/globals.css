@@ -367,13 +367,8 @@ h3 {
   font-size: 13px;
 }
 .math-ai-page > p {
-  margin-bottom: 12px;
-}
-.math-ai-page > p:last-of-type {
-  margin-bottom: 32px;
-}
-.math-ai-sections {
-  display: grid;
+  max-width: 44rem;
+  margin-bottom: 1.25rem;
 }
 .math-ai-entry {
   display: grid;
@@ -390,12 +385,6 @@ h3 {
 }
 .math-ai-entry p {
   margin: 0;
-}
-.math-ai-project h2 {
-  font-size: 21px;
-}
-.math-ai-project p {
-  font-size: 15px;
 }
 .math-ai-blog > p {
   font-size: 15px;

@@ -1,40 +1,33 @@
-import { mathAi, mathAiIntro, openContexts } from "../content";
-import { BlogPosts } from "../components/blog-posts";
+import { mathAi, upcomingProgrammes } from "../content";
 import { sectionMetadata } from "../site-metadata";
 
 export const metadata = sectionMetadata(
   "Math–AI",
-  "Projects in quantum contextuality and mathematics, with writing on formal verification and AI safety.",
+  "Durgesh Kumar on AI safety, human agency, and mathematical research in contextuality and the inverse Galois problem.",
 );
 
+function InlineText({ parts }: { parts: { text: string; href?: string }[] }) {
+  return parts.map((part) =>
+    part.href ? <a key={part.href} href={part.href}>{part.text}</a> : part.text,
+  );
+}
+
 export default function MathAiPage() {
+  const [affine, iliad] = upcomingProgrammes;
+
   return (
     <article className="math-ai-page">
       <header className="page-heading">
         <h1>Math–AI</h1>
       </header>
-      {mathAiIntro.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-      <div className="math-ai-sections">
-        <BlogPosts idPrefix="math-ai-blog-title" />
-        {mathAi.map((entry) => (
-          <section className="math-ai-entry math-ai-project" key={entry.id}>
-            <h2>{entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}</h2>
-            <p>{entry.description}</p>
-            {"authors" in entry && typeof entry.authors === "string" && entry.authors && <p className="supporting-text"><span className="author-names">{entry.authors}</span></p>}
-            {entry.links.length > 0 && (
-              <p className="resource-links">
-                {entry.links.map((link) => <a key={link.url} href={link.url}>{link.label}</a>)}
-              </p>
-            )}
-          </section>
-        ))}
-        <section className="math-ai-entry" aria-labelledby="open-problems-heading">
-          <h2 id="open-problems-heading">Open problems</h2>
-          <p>{openContexts.map((part, index) => part.href
-            ? <a key={index} href={part.href}>{part.text}</a>
-            : part.text)}</p>
-        </section>
-      </div>
+      <p>
+        {mathAi.introduction} In January 2027, I’ll attend the{" "}
+        <a href={affine.url}>{affine.title}</a>, followed by the{" "}
+        <a href={iliad.url}>{iliad.title}</a> in February.{" "}
+        <InlineText parts={mathAi.blog} />
+      </p>
+      <p>{mathAi.perspective}</p>
+      <p><InlineText parts={mathAi.projects} /></p>
     </article>
   );
 }

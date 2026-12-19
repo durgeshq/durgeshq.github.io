@@ -22,17 +22,17 @@ Open the local address printed by the server.
 - `content/academic-profile.json`: shared profile, About statement, publication, thesis, education, research, teaching, outreach, talks, awards, and Math–AI projects.
 - `app/content.ts`: website exports of the shared data.
 - `app/components/about-statement.tsx`: renders the exact shared About paragraphs, including Robin Cockett’s Wikipedia link and both TalTech research group links.
-- `app/components/blog-posts.tsx`: renders the same blog titles, grey subtitles, descriptions, and links on Math–AI and Outreach & teaching. The CV lists both posts under Mathematics and AI projects.
+- `app/components/blog-posts.tsx` lists the two posts on Outreach & teaching. The CV links to both under Outreach and Exposition.
 - `app/components/thesis-entry.tsx`: the shared thesis title (linked directly to the university PDF), degree details, supervisor, nomination, and university-hosted PDF link used on About and Publications.
 - `app/publications/page.tsx` lists the ACT paper, the manuscript in preparation for QPL 2027 and the master’s thesis under Publications. The separate Work in progress section covers chiral daggers and quantum protocols.
 - `app/outreach-teaching/page.tsx`: Linear Actegories and Applied Category Theory highlights, followed by both blog posts; the full teaching history is in the CV.
 - `app/talks/page.tsx`: talks and posters, including the FMCS 2025/2024 slide links, Alberta Mathematical Dialogues slides, and Quantum Horizons poster download. Material links come from each talk's `links` array in the shared JSON and consistently use **Slides (PDF)** or **Poster (PDF)**. Apply this convention to future entries too.
-- `app/math-ai/page.tsx` includes the introductory paragraphs, both posts, the Inverse Galois Problem project, the sheaf calculator and the one-sentence OpenContexts contribution. The CV keeps its separate Ongoing work paragraph from `mathAiOngoing`.
-- `public/cv/durgesh-kumar-cv.pdf` is the downloadable three-page academic CV. All site links use `profile.cvUrl` with the first 12 characters of the PDF’s SHA-256 hash as the version.
+- `app/math-ai/page.tsx` and the last section of the CV share the three paragraphs in `mathAi`. The website adds the January and February 2027 programmes. In the CV, AFFINE and Iliad appear only in Research Experience.
+- `public/cv/durgesh-kumar-cv.pdf` is the downloadable two-page academic CV. All site links use `profile.cvUrl` with the first 12 characters of the PDF’s SHA-256 hash as the version.
 - `public/thesis/durgesh-kumar-msc-thesis.pdf`: thesis from the university-hosted public copy.
 - `public/posters/quantum-horizons-2025.pdf`: supplied International Quantum Horizons Symposium poster, preserved unchanged.
 - `public/slides/alberta-mathematical-dialogues-2025.pdf`: supplied Alberta Mathematical Dialogues 2025 slides, preserved unchanged.
-- `scripts/build-cv.py` builds the CV from the shared JSON. Publications marked `websiteOnly` appear only on the site. The CV lists the master’s thesis separately.
+- `scripts/build-cv.py` builds the CV with `scripts/cv-template.tex` and the shared JSON. Website-only manuscripts stay on the site. The master’s thesis has its own CV section.
 - `public/images/durgesh-kumar-headshot.png`: approved square headshot, displayed centered without zoom in a circular frame beside About text; clicking it opens the full image. The original photograph is preserved as `public/images/durgesh-kumar-outdoors.jpg`. A linked graduation-cap icon for Google Scholar appears directly beneath the photograph.
 - `app/globals.css`: typography, colors, responsive layout, and portrait framing.
 
@@ -40,14 +40,14 @@ The website uses the original September 11 palette: white background, #171717 ma
 
 The original CV is preserved outside the project. The revised PDF is also delivered under `output/pdf/` (ignored by Git). The downloadable copy under `public/cv/` is included in the website export.
 
-To rebuild the CV on macOS with ReportLab and PyMuPDF installed:
+The CV requires Python 3 and pdfLaTeX with Times, geometry and hyperref (included in MacTeX and full TeX Live). To rebuild it, run the following commands.
 
 ```sh
 python3 scripts/build-cv.py --data content/academic-profile.json --output output/pdf/durgesh-kumar-cv.pdf
 cp output/pdf/durgesh-kumar-cv.pdf public/cv/durgesh-kumar-cv.pdf
 ```
 
-After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check all three rendered pages and the links. The CV uses Georgia in black on white. Thin underlines identify clickable text. The CV lists AFFINE and Iliad once each under Research experience. Talk materials use absolute links based on `profile.siteUrl`.
+After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check both pages and their links. The CV uses small-cap headings, indented entries, italic dates and centered page numbers. Links are black with no visible borders or underlines. The site uses `profile.siteUrl` to turn local links into absolute URLs in the PDF.
 
 ## GitHub Pages
 

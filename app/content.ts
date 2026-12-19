@@ -9,11 +9,9 @@ export const {
   thesis,
   outreach,
   talks,
-  mathAiIntro,
   mathAiFeaturedPost,
   mathAiAdditionalPosts,
   mathAi,
-  openContexts,
   workInProgress,
 } = academicProfile;
 

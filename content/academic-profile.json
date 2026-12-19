@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=fedc7015eb61",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=a571b13c70a1",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -48,6 +48,7 @@
       }
     ]
   ],
+  "cvResearchInterests": "I study category theory and quantum foundations. My master’s research explored the relationship between orthonormal bases and copyable elements of Frobenius algebras in infinite dimensions.",
   "education": [
     {
       "institution": "University of Calgary",
@@ -87,6 +88,7 @@
       "venue": "Applied Category Theory (ACT) 2026",
       "url": "https://arxiv.org/abs/2603.27614",
       "venueUrl": "https://actconf2026.github.io/accepted.html",
+      "cvVenueDetails": "Tallinn, Estonia, July 2026.",
       "status": "Accepted to the 9th International Conference on Applied Category Theory, Tallinn, Estonia, July 2026."
     },
     {
@@ -122,6 +124,7 @@
       "url": "https://www.iliad.ac/intensive",
       "dates": "1–26 February 2027",
       "location": "LISA, London",
+      "cvDescription": "A funded course on AI alignment, learning theory, agency and interpretability.",
       "description": "A funded course on the foundations of AI alignment, covering learning theory, agency, and interpretability."
     }
   ],
@@ -172,6 +175,7 @@
       "date": "September 2023",
       "context": "n-Category Café",
       "authors": "Paige Frederick, Durgesh Kumar, and Fabian Wiesner",
+      "cvDescription": "An expository post written for the 2023 ACT Adjoint School.",
       "description": "We wrote an expository blog post on linear actegories as part of the ACT Adjoint School."
     },
     {
@@ -308,11 +312,13 @@
     {
       "title": "Mitacs Globalink Research Award - Quantum Stream",
       "date": "2025",
+      "cvDescription": "University of Edinburgh. Withdrawn because ATAS clearance was not received in time.",
       "description": "University of Edinburgh; withdrawn because ATAS clearance was not received in time."
     },
     {
       "title": "Dean's List",
       "date": "2020, 2022",
+      "cvDescription": "Ashoka University, Monsoon 2020 and Spring 2022.",
       "description": "Ashoka University; Monsoon 2020 and Spring 2022."
     },
     {
@@ -325,12 +331,9 @@
     "title": "System to Integrate Driving License Validation in Vehicular Control",
     "number": "3408/DEL/2012"
   },
-  "mathAiIntro": [
-    "I have been concerned by the rapid progress of artificial intelligence in recent times. Recent incidents should make it clear that without timely interventions, the default outcome doesn’t look promising. But I am hopeful that if we hold on to our good-natured humanity, we can tackle this challenge and leverage the promise of this technology for the common good.",
-    "AI safety is an urgent challenge that requires ideas from all aspects of human endeavour. As a mathematician, I am exploring how I can contribute to the responsible development and use of AI. In this regard, I have been experimenting with AI for mathematics, with a focus on computation, formalisation, and AI safety. As I am new to this field, any mistakes here are entirely my own. I am continuing to learn and improve my understanding over time."
-  ],
   "mathAiFeaturedPost": {
     "title": "Heisenberg meets Anju",
+    "cvLabel": "AI safety",
     "subtitle": "Notion of agents in quantum foundations and artificial intelligence",
     "description": "This post explores how the notion of agents in extended Wigner’s friend scenarios in quantum foundations can add nuance to agentic frameworks in AI safety.",
     "url": "https://contextuality.substack.com/p/heisenberg-meets-anju"
@@ -338,75 +341,34 @@
   "mathAiAdditionalPosts": [
     {
       "title": "In programmes we trust: A categorical perspective",
+      "cvLabel": "formalisation",
       "subtitle": "A (very) short sketch of the Curry-Howard-Lambek isomorphism",
       "description": "This post explores the trustworthiness of Lean certifications of AI-assisted (and AI-driven!) mathematics by giving a categorical account of the Curry–Howard–Lambek correspondence.",
       "url": "https://contextuality.substack.com/p/in-programmes-we-trust-a-categorical"
     }
   ],
-  "mathAi": [
-    {
-      "id": "inverse-galois",
-      "title": "Inverse Galois Problem",
-      "url": "https://competition.sair.foundation/competitions/igp24/overview",
-      "description": "We (Team Dirac) participated in the Inverse Galois Problem Competition, organised by the SAIR Foundation, and finished in 14th place.",
-      "links": [
-        {
-          "label": "Project write-up",
-          "websiteOnly": true,
-          "url": "https://team-dirac-igp24.vercel.app/"
-        },
-        {
-          "label": "Leaderboard",
-          "url": "https://competition.sair.foundation/competitions/igp24/leaderboard"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/durgeshq/team-dirac-igp24"
-        }
-      ]
-    },
-    {
-      "id": "sheaf-calculator",
-      "title": "what's my sheaf?",
-      "url": "https://durgeshq.github.io/sheaf/",
-      "description": "A global section calculator for empirical models based on Abramsky and Brandenburger’s sheaf-theoretic formalism of contextuality.",
-      "links": [
-        {
-          "label": "Code",
-          "url": "https://github.com/durgeshq/sheaf"
-        }
-      ]
-    }
-  ],
-  "mathAiOngoing": [
-    {
-      "id": "acc-challenge",
-      "parts": [
-        { "text": "We (Team Dirac) are currently working on the " },
-        {
-          "text": "Andrews–Curtis Conjecture (ACC) Challenge",
-          "href": "https://competition.sair.foundation/competitions/acc/overview"
-        },
-        { "text": ", organised by the SAIR Foundation, and hovering in the top 10 across the competition categories (" },
-        {
-          "text": "leaderboard",
-          "href": "https://competition.sair.foundation/competitions/acc/leaderboard"
-        },
-        { "text": ")." }
-      ]
-    },
-    {
-      "id": "ai4gr",
-      "parts": [
-        { "text": "We also have an ongoing project on formalising some results in mathematical general relativity in Lean, and a project exploring some computational evidence in the Indus script." }
-      ]
-    }
-  ],
-  "openContexts": [
-    { "text": "I contribute to the " },
-    { "text": "OpenContexts", "href": "https://github.com/durgeshq/open-contexts" },
-    { "text": " project." }
-  ],
+  "mathAi": {
+    "introduction": "I’m concerned about how quickly artificial intelligence is advancing. As a mathematician, I’m exploring how I can contribute to the responsible development and use of AI.",
+    "blog": [
+      { "text": "I also write a " },
+      { "text": "blog on AI safety", "href": "https://contextuality.substack.com/" },
+      { "text": "." }
+    ],
+    "perspective": "If we use AI to strengthen human agency and deepen our understanding, I believe this could be a golden age for foundational research in the sciences. AI could help people with different levels of expertise exchange ideas across disciplines.",
+    "projects": [
+      { "text": "I was part of " },
+      { "text": "Team Dirac", "href": "https://github.com/durgeshq/team-dirac-igp24" },
+      { "text": ", which " },
+      { "text": "placed 14th worldwide", "href": "https://competition.sair.foundation/competitions/igp24/leaderboard" },
+      { "text": " in the " },
+      { "text": "Inverse Galois Problem competition", "href": "https://competition.sair.foundation/competitions/igp24/overview" },
+      { "text": ". I contribute to the " },
+      { "text": "OpenContexts", "href": "https://github.com/durgeshq/open-contexts" },
+      { "text": " project on quantum contextuality and occasionally build tools such as my " },
+      { "text": "sheaf calculator", "href": "https://durgeshq.github.io/sheaf/" },
+      { "text": "." }
+    ]
+  },
   "courses": [
     "Measure Theory",
     "Algebraic Topology",
@@ -421,6 +383,7 @@
   ],
   "teachingRole": "Graduate Teaching Assistant",
   "teachingInstitution": "University of Calgary",
+  "cvResearchInProgress": "We are studying how to extend non-stationary daggers to chiral settings and how they relate to linearly distributive categories. Our aim is to use this framework to model concurrent quantum protocols.",
   "workInProgress": [
     {
       "text": "We are working on generalising the notion of a non-stationary dagger developed in our paper to chiral settings. Our main aim is to connect it to the literature on linearly distributive categories and thus to categorical semantics of quantum mechanics. Further work will explore applications of this framework to modelling concurrent quantum protocols."
