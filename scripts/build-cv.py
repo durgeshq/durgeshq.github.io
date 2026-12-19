@@ -65,7 +65,7 @@ def entries(data):
     add('field', 'Full Name', name)
     add('field', 'Email', link(p['email'], 'mailto:' + p['email'], mono=True))
     add('field', 'Website', link(p['siteUrl'], p['siteUrl'], mono=True))
-    add('field', 'Profiles', link('GitHub', p['github']) + r'\quad ' + link('Google Scholar', p['scholar']))
+    add('field', 'Profiles', link('Google Scholar', p['scholar']) + r'\quad ' + link('GitHub', p['github']))
 
     section('Research Interests')
     add('textrow', tex(data['cvResearchInterests']))

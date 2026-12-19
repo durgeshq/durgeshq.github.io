@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=55b33f1ddfd4",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=6df9dd333c92",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -355,7 +355,7 @@
       { "text": "blog on AI safety", "href": "https://contextuality.substack.com/" },
       { "text": "." }
     ],
-    "perspective": "If we use AI to strengthen human agency and deepen our understanding, I believe this could be a golden age for foundational research in the sciences. AI could help people with different levels of expertise exchange ideas across disciplines.",
+    "perspective": "At the same time, I believe that if we are able to maintain and enhance human agency and human understanding, this could be a golden age for foundational work in sciences by allowing cross pollination of ideas across varying degrees of expertise.",
     "projects": [
       { "text": "I was part of " },
       { "text": "Team Dirac", "href": "https://github.com/durgeshq/team-dirac-igp24" },
