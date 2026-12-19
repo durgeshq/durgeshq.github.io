@@ -48,7 +48,7 @@ python3 scripts/build-cv.py --data content/academic-profile.json --output output
 cp output/pdf/durgesh-kumar-cv.pdf public/cv/durgesh-kumar-cv.pdf
 ```
 
-After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check both pages and their links. The CV uses small-cap headings, indented entries, italic dates and centered page numbers. CV links use muted burgundy (#844855) with no borders or underlines. AFFINE and Iliad remain clickable in regular black type. Body text stays black. The site uses `profile.siteUrl` to turn local links into absolute URLs in the PDF.
+After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check both pages and their links. The CV uses small-cap headings, indented entries, italic dates and centered page numbers. CV links use muted burgundy (#844855) with no borders or underlines. AFFINE and Iliad use the same link color in regular weight. Body text stays black. The site uses `profile.siteUrl` to turn local links into absolute URLs in the PDF.
 
 ## GitHub Pages
 

@@ -47,9 +47,6 @@ a {
   color: var(--link);
   text-decoration: none;
 }
-.programme-link {
-  color: inherit;
-}
 a:hover {
   color: var(--hover);
   text-decoration: underline;

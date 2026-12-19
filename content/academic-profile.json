@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=299f9972ab1f",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=020c48f59af2",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -130,8 +130,7 @@
       "url": "https://www.iliad.ac/intensive",
       "dates": "1–26 February 2027",
       "location": "LISA, London",
-      "cvDescription": "A funded course on AI alignment, learning theory, agency and interpretability.",
-      "description": "A funded course on the foundations of AI alignment, covering learning theory, agency, and interpretability."
+      "description": "A funded programme for mathematicians looking at AI safety."
     }
   ],
   "research": [
@@ -340,7 +339,7 @@
   "blogArchiveUrl": "https://contextuality.substack.com/archive",
   "mathAiFeaturedPost": {
     "title": "Heisenberg meets Anju",
-    "topic": "Quantum foundations and AI safety",
+    "topic": "Notion of agents in AI and quantum foundations",
     "cvLabel": "AI safety",
     "subtitle": "Notion of agents in quantum foundations and artificial intelligence",
     "description": "This post explores how the notion of agents in extended Wigner’s friend scenarios in quantum foundations can add nuance to agentic frameworks in AI safety.",
@@ -349,7 +348,8 @@
   "mathAiAdditionalPosts": [
     {
       "title": "In programmes we trust: A categorical perspective",
-      "topic": "Proof verification in Lean",
+      "shortTitle": "In programmes we trust",
+      "topic": "A short note on the Curry–Howard–Lambek isomorphism",
       "cvLabel": "formalisation",
       "subtitle": "A (very) short sketch of the Curry-Howard-Lambek isomorphism",
       "description": "This post explores the trustworthiness of Lean certifications of AI-assisted (and AI-driven!) mathematics by giving a categorical account of the Curry–Howard–Lambek correspondence.",

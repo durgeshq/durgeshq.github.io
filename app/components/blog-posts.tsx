@@ -1,6 +1,7 @@
 import { blogArchiveUrl, mathAiFeaturedPost, mathAiAdditionalPosts } from "../content";
 
-const posts = [mathAiFeaturedPost, ...mathAiAdditionalPosts];
+type BlogPost = typeof mathAiFeaturedPost & { shortTitle?: string };
+const posts: BlogPost[] = [mathAiFeaturedPost, ...mathAiAdditionalPosts];
 
 function BlogArchiveLink() {
   return (
@@ -19,7 +20,7 @@ export function SelectedBlogPosts() {
       <ul className="highlight-list">
         {posts.map((post) => (
           <li key={post.url}>
-            <a href={post.url}>{post.title}</a>
+            <a href={post.url}>{post.shortTitle ?? post.title}</a>
             <span className="supporting-text"> · {post.topic}</span>
           </li>
         ))}

@@ -55,7 +55,7 @@ export default function AboutPage() {
         <ul className="highlight-list">
           {upcomingProgrammes.map((programme) => (
             <li key={programme.url}>
-              <a className="programme-link" href={programme.url}>{programme.title}</a> · {programme.dates} · {programme.location}
+              <a href={programme.url}>{programme.title}</a> · {programme.dates} · {programme.location}
               <br />
               {programme.description}
             </li>
