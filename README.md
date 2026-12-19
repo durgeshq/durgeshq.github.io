@@ -24,7 +24,7 @@ Open the local address printed by the server.
 - `app/components/about-statement.tsx`: renders the exact shared About paragraphs, including Robin Cockett’s Wikipedia link and both TalTech research group links.
 - `app/components/blog-posts.tsx` lists the two posts on Outreach & teaching. The CV links to both under Outreach and Exposition.
 - `app/components/thesis-entry.tsx`: the shared thesis title (linked directly to the university PDF), degree details, supervisor, nomination, and university-hosted PDF link used on About and Publications.
-- `app/publications/page.tsx` lists the ACT paper, the manuscript in preparation for QPL 2027 and the master’s thesis under Publications. The separate Work in progress section covers chiral daggers and quantum protocols.
+- `app/publications/page.tsx` lists the ACT paper, the manuscript in preparation for QPL 2027 and the master’s thesis under Publications.
 - `app/outreach-teaching/page.tsx`: Linear Actegories and Applied Category Theory highlights, followed by both blog posts; the full teaching history is in the CV.
 - `app/talks/page.tsx`: talks and posters, including the FMCS 2025/2024 slide links, Alberta Mathematical Dialogues slides, and Quantum Horizons poster download. Material links come from each talk's `links` array in the shared JSON and consistently use **Slides (PDF)** or **Poster (PDF)**. Apply this convention to future entries too.
 - `app/math-ai/page.tsx` and the last section of the CV share the three paragraphs in `mathAi`. The website adds the January and February 2027 programmes. In the CV, AFFINE and Iliad appear only in Research Experience.

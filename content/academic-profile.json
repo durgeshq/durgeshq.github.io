@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=06ec19863fb2",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=86ce172f97d5",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -97,7 +97,8 @@
       "resourceLabel": "Draft (PDF)",
       "title": "Chiral Involutive Categories and Dagger Linearly Distributive Categories",
       "authors": "Robin Cockett, Durgesh Kumar, and Priyaa Varshinee Srinivasan",
-      "status": "In preparation for Quantum Physics and Logic (QPL) 2027."
+      "statusLabel": "In preparation",
+      "status": "For Quantum Physics and Logic (QPL) 2027."
     }
   ],
   "thesis": {
@@ -383,11 +384,5 @@
     "Category Theory"
   ],
   "teachingRole": "Graduate Teaching Assistant",
-  "teachingInstitution": "University of Calgary",
-  "cvResearchInProgress": "We are studying how to extend non-stationary daggers to chiral settings and how they relate to linearly distributive categories. Our aim is to use this framework to model concurrent quantum protocols.",
-  "workInProgress": [
-    {
-      "text": "We are working on generalising the notion of a non-stationary dagger developed in our paper to chiral settings. Our main aim is to connect it to the literature on linearly distributive categories and thus to categorical semantics of quantum mechanics. Further work will explore applications of this framework to modelling concurrent quantum protocols."
-    }
-  ]
+  "teachingInstitution": "University of Calgary"
 }

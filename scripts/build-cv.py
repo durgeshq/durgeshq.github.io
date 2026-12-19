@@ -105,16 +105,15 @@ def entries(data):
         else:
             status = tex(paper['status'])
         if i > 1:
-            lines.append(r'\vspace{2.5bp}')
-        add('paper', i, tex(paper['authors']) + ', “' + title + '.” ' + status)
+            lines.append(r'\vspace{3.5bp}')
+        label = paper.get('statusLabel')
+        prefix = r'\textit{(' + tex(label) + ')} ' if label else ''
+        add('paper', i, prefix + tex(paper['authors']) + ', “' + title + '.” ' + status)
 
     section('Master’s Thesis')
     item(link(thesis['title'], thesis['url']), thesis['year'],
          tex(thesis['degree'] + ', ' + thesis['institution'] + '. Supervised by ' + thesis['supervisor'] + '.'),
          r'\textit{' + tex(thesis['nomination']) + '}')
-
-    section('Research in Progress')
-    add('textrow', tex(data['cvResearchInProgress']))
 
     lines.append(r'\cvpagebreak')
     section('Teaching Experience')

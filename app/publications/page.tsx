@@ -1,4 +1,4 @@
-import { publications, workInProgress } from "../content";
+import { publications } from "../content";
 import { PublicationEntry } from "../components/publication-entry";
 import { ThesisEntry } from "../components/thesis-entry";
 import { sectionMetadata } from "../site-metadata";
@@ -18,10 +18,6 @@ export default function PublicationsPage() {
         ))}
         <ThesisEntry />
       </div>
-      <section className="content-section" aria-labelledby="work-in-progress-heading">
-        <h2 id="work-in-progress-heading">Work in progress</h2>
-        <p>{workInProgress.map((part) => part.text).join("")}</p>
-      </section>
     </article>
   );
 }

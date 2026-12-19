@@ -10,7 +10,10 @@ export function PublicationEntry({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="publication-entry">
-      <p className="publication-meta">{paper.venue ?? "Manuscript"}</p>
+      <p className="publication-meta">
+        {paper.venue ?? "Manuscript"}
+        {paper.statusLabel && ` (${paper.statusLabel})`}
+      </p>
       <Heading>{paper.url ? <a href={paper.url}>{paper.title}</a> : paper.title}</Heading>
       <p className="publication-authors"><span className="author-names">{paper.authors}</span></p>
       <p className="publication-summary">{paper.status}</p>

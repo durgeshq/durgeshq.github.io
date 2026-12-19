@@ -12,7 +12,6 @@ export const {
   mathAiFeaturedPost,
   mathAiAdditionalPosts,
   mathAi,
-  workInProgress,
 } = academicProfile;
 
 export type Publication = (typeof publications)[number];
