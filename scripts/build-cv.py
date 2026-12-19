@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the academic CV from shared website data.
+"""Build the two-page academic CV from shared website data.
 
 From the repository root: python scripts/build-cv.py
 Options: --data content/academic-profile.json --output output/pdf/durgesh-kumar-cv.pdf
@@ -8,6 +8,7 @@ fallback; CV_FONT_DIR may point to a directory containing Georgia TTF files.
 """
 from __future__ import annotations
 import argparse
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -28,7 +29,7 @@ LINK_COLOR = '#8a2d3b'
 BURGUNDY = colors.HexColor(LINK_COLOR)
 RULE = colors.HexColor('#e6e6e6')
 PAGE_W, PAGE_H = A4
-MARGIN_X, MARGIN_TOP, MARGIN_BOTTOM = 43, 37, 42
+MARGIN_X, MARGIN_TOP, MARGIN_BOTTOM = 40, 34, 40
 CONTENT_W = PAGE_W - 2 * MARGIN_X
 
 def register_fonts():
@@ -49,41 +50,78 @@ def register_fonts():
     return ['Times-Roman', 'Times-Bold', 'Times-Italic', 'Times-BoldItalic']
 
 FONT, BOLD, ITALIC, BOLD_ITALIC = register_fonts()
-BODY = ParagraphStyle('Body', fontName=FONT, fontSize=10.5, leading=13.5, textColor=INK, spaceAfter=0, allowWidows=0, allowOrphans=0)
-SUBTITLE = ParagraphStyle('Subtitle', parent=BODY, fontName=ITALIC, textColor=MUTED)
-NAME = ParagraphStyle('Name', parent=BODY, fontName=BOLD, fontSize=25, leading=30, spaceAfter=3)
-SECTION = ParagraphStyle('Section', parent=BODY, fontName=BOLD, fontSize=12, leading=15, textColor=BURGUNDY, spaceBefore=10, spaceAfter=5, keepWithNext=True)
-DATE = ParagraphStyle('Date', parent=BODY, fontSize=10, leading=13.5, textColor=MUTED, alignment=TA_RIGHT)
-CONTACT = ParagraphStyle('Contact', parent=BODY, fontSize=9.5, leading=12.5, textColor=MUTED, spaceBefore=6)
+BODY = ParagraphStyle('Body', fontName=FONT, fontSize=10.5, leading=13.3, textColor=INK,
+                      spaceAfter=0, allowWidows=0, allowOrphans=0)
+NAME = ParagraphStyle('Name', parent=BODY, fontName=BOLD, fontSize=25, leading=30, spaceAfter=4)
+SECTION = ParagraphStyle('Section', parent=BODY, fontName=BOLD, fontSize=12, leading=14.5,
+                         textColor=BURGUNDY, spaceBefore=9, spaceAfter=4, keepWithNext=True)
+DATE = ParagraphStyle('Date', parent=BODY, fontSize=9.75, textColor=MUTED, alignment=TA_RIGHT)
+CONTACT = ParagraphStyle('Contact', parent=BODY, fontSize=9.75, leading=13)
+RIGHT = ParagraphStyle('Right', parent=BODY, fontSize=9.75, alignment=TA_RIGHT)
+
 
 def esc(value):
     return escape(str(value))
+
 
 def link(label, url):
     safe_url = escape(url, {'"': '&quot;'})
     return f'<a href="{safe_url}" color="{LINK_COLOR}">{esc(label)}</a>'
 
+
 def p(text, style=BODY):
     return Paragraph(text, style)
 
-def heading(label):
-    return p(esc(label), SECTION)
 
-def dated(title, date='', date_width=106):
-    row = Table([[p(title), p(esc(date), DATE)]], colWidths=[CONTENT_W - date_width, date_width], hAlign='LEFT')
-    row.setStyle(TableStyle([
-        ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 0),
-        ('TOPPADDING', (0, 0), (-1, -1), 0), ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    return row
+def rich(parts):
+    return ''.join(link(part['text'], part['href']) if part.get('href') else esc(part['text'])
+                   for part in parts)
 
-def entry(title, date, lines, gap=6, date_width=106):
-    return KeepTogether([dated(title, date, date_width)] + [p(line) for line in lines] + [Spacer(1, gap)])
+
+class SectionHeading(Paragraph):
+    """A light rule separates the sections without using an extra line."""
+    def __init__(self, label):
+        super().__init__(esc(label), SECTION)
+        self.rule_start = pdfmetrics.stringWidth(label, BOLD, SECTION.fontSize) + 9
+
+    def draw(self):
+        super().draw()
+        self.canv.saveState()
+        self.canv.setStrokeColor(RULE)
+        self.canv.setLineWidth(0.5)
+        self.canv.line(self.rule_start, 6, self.width, 6)
+        self.canv.restoreState()
+
+
+def row(title, right, width, style=DATE):
+    return Table([[p(title), p(right, style)]], colWidths=[CONTENT_W - width, width], hAlign='LEFT',
+                 style=TableStyle([
+                     ('LEFTPADDING', (0, 0), (-1, -1), 0),
+                     ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+                     ('RIGHTPADDING', (0, 0), (0, 0), 7),
+                     ('TOPPADDING', (0, 0), (-1, -1), 0),
+                     ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
+                     ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                 ]))
+
+
+def dated(title, date):
+    if not date:
+        return p(title)
+    width = pdfmetrics.stringWidth(date, FONT, DATE.fontSize) + 2
+    return row(title, esc(date), width)
+
+
+def entry(title, date, lines, gap=4):
+    items = [dated(title, date)] + [p(line) for line in lines]
+    if gap:
+        items.append(Spacer(1, gap))
+    return KeepTogether(items)
+
 
 class CVDocument(BaseDocTemplate):
-    def __init__(self, filename, profile):
-        super().__init__(filename, pagesize=A4, leftMargin=MARGIN_X, rightMargin=MARGIN_X,
+    def __init__(self, stream, profile):
+        super().__init__(stream, pagesize=A4, leftMargin=MARGIN_X, rightMargin=MARGIN_X,
                          topMargin=MARGIN_TOP, bottomMargin=MARGIN_BOTTOM,
                          title=f'{profile["name"]} - Academic CV', author=profile['name'],
                          subject='Academic curriculum vitae')
@@ -91,158 +129,127 @@ class CVDocument(BaseDocTemplate):
         frame = Frame(MARGIN_X, MARGIN_BOTTOM, CONTENT_W, PAGE_H - MARGIN_TOP - MARGIN_BOTTOM,
                       leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
         self.addPageTemplates(PageTemplate(id='cv', frames=frame, onPage=self.decorate))
+
     def decorate(self, canvas, doc):
         canvas.saveState()
         canvas.setStrokeColor(RULE)
-        canvas.setLineWidth(0.4)
-        canvas.line(MARGIN_X, 31, PAGE_W - MARGIN_X, 31)
-        canvas.setFont(FONT, 8)
+        canvas.setLineWidth(0.5)
+        canvas.line(MARGIN_X, 29, PAGE_W - MARGIN_X, 29)
+        canvas.setFont(FONT, 8.5)
         canvas.setFillColor(MUTED)
-        canvas.drawString(MARGIN_X, 19, self.profile['name'])
-        canvas.drawRightString(PAGE_W - MARGIN_X, 19, str(doc.page))
+        canvas.drawString(MARGIN_X, 16, self.profile['name'])
+        canvas.drawRightString(PAGE_W - MARGIN_X, 16, str(doc.page))
         canvas.restoreState()
+
 
 def build(data, output):
     profile = data['profile']
-    story = [p(esc(profile['name']), NAME), heading('About')]
-    for paragraph in data['about']:
-        rich = ''.join(link(part['text'], part['href']) if part.get('href') else esc(part['text']) for part in paragraph)
-        story.extend([p(rich), Spacer(1, 5)])
     contacts = [link(profile['email'], 'mailto:' + profile['email'])]
-    if profile.get('siteUrl'):
-        contacts.append(link('Website', profile['siteUrl']))
-    contacts.append(link('GitHub', profile['github']))
-    if profile.get('scholar'):
-        contacts.append(link('Google Scholar', profile['scholar']))
-    story.append(p(' &nbsp; | &nbsp; '.join(contacts), CONTACT))
+    for label, key in [('Website', 'siteUrl'), ('GitHub', 'github'), ('Google Scholar', 'scholar')]:
+        if profile.get(key):
+            contacts.append(link(label, profile[key]))
+    story = [p(esc(profile['name']), NAME), p(' &nbsp; | &nbsp; '.join(contacts), CONTACT)]
+    story.extend([Spacer(1, 5), p('<b>Research interests</b> &nbsp; ' + esc(data['cv']['focus']))])
 
-    story.append(heading('Education'))
+    story.append(SectionHeading('Education'))
     for item in data['education']:
-        lines = [esc(item['degree']) + '; ' + esc(item['location'])]
-        lines += [esc(line) for line in item['details']]
-        story.append(entry('<b>' + esc(item['institution']) + '</b>', item['dates'], lines, gap=3))
+        title = f"<b>{esc(item['institution'])}</b> · {esc(item['degree'])}, {esc(item['location'])}"
+        story.append(entry(title, item['dates'], [' '.join(map(esc, item['details']))], gap=6))
 
-    story.append(heading('Research experience'))
-    for programme in data.get('upcomingProgrammes', []):
-        title = '<b>' + link(programme['title'], programme['url']) + '</b>, ' + esc(programme['location'])
-        dates = programme['dates'] + ' (upcoming)'
-        date_width = pdfmetrics.stringWidth(dates, FONT, DATE.fontSize) + 1
-        story.append(entry(title, dates, [esc(programme['description'])], gap=3, date_width=date_width))
+    story.append(SectionHeading('Research experience'))
     for item in data['research']:
-        lines = [esc(item['institution']) + esc(item.get('locationSeparator', '; ')) + esc(item['location'])]
-        lines += [esc(line) for line in item['details']]
+        title = f"<b>{esc(item['role'])}</b> · {esc(item['institution'])}, {esc(item['location'])}"
+        lines = [esc(line) for line in item['details']]
         if item.get('groups'):
             lines.append(' and '.join(link(group['name'], group['url']) for group in item['groups']) + ' groups.')
-        date_width = max(106, pdfmetrics.stringWidth(item['dates'], FONT, DATE.fontSize) + 1)
-        story.append(entry('<b>' + esc(item['role']) + '</b>', item['dates'], lines, gap=3, date_width=date_width))
+        story.append(entry(title, item['dates'], lines, gap=5))
 
-    story.append(heading('Publications'))
+    story.append(SectionHeading('Publications'))
     for item in data['publications']:
-        lines = [esc(item['authors']) + '.', link(item['venue'], item['venueUrl']) + '.', esc(item['status'])]
-        story.append(entry('<b>' + link(item['title'], item['url']) + '</b>', item['year'], lines, gap=3))
+        title = link(item['title'], item['url']) if item.get('url') else esc(item['title'])
+        status = esc(item.get('cvStatus', item['status']))
+        if item.get('venueUrl') and item.get('venue'):
+            status = status.replace(esc(item['venue']), link(item['venue'], item['venueUrl']))
+        lines = [esc(item['authors']) + '.', status]
+        story.append(entry('<b>' + title + '</b>', str(item.get('year', '')), lines, gap=6))
 
     thesis = data['thesis']
-    story.append(heading("Master's thesis"))
     story.append(entry('<b>' + link(thesis['title'], thesis['url']) + '</b>', thesis['year'], [
-        esc(thesis['author']) + '. ' + esc(thesis['degree']) + ', ' + esc(thesis['institution']) + '.',
-        'Supervisor: ' + esc(thesis['supervisor']) + '.',
+        f"{esc(thesis['author'])}. {esc(thesis['degree'])}, {esc(thesis['institution'])}. Supervisor: {link(thesis['supervisor'], thesis['supervisorUrl'])}.",
+        esc(data['cv']['thesisSummary']),
         '<i>' + esc(thesis['nomination']) + '</i>',
     ], gap=0))
 
-    story.append(PageBreak())
-    if data.get('workInProgress'):
-        story.append(heading('Research in progress'))
-        story.append(p(''.join(link(part['text'], part['href']) if part.get('href') else esc(part['text']) for part in data['workInProgress'])))
-        story.append(Spacer(1, 9))
-
-    story.append(heading('Teaching experience'))
-    story.append(p('<b>' + esc(data['teachingRole']) + '</b>, ' + esc(data['teachingInstitution'])))
-    story.append(Spacer(1, 5))
+    story.extend([Spacer(1, 3), SectionHeading('Teaching and outreach')])
+    story.append(p(f"<b>{esc(data['teachingRole'])}</b>, {esc(data['teachingInstitution'])}"))
     for item in data['teaching']:
-        story.extend([dated(esc(item['courses']), item['term']), Spacer(1, 3)])
-
-    story.append(heading('Outreach and exposition'))
+        story.append(dated(esc(item['courses']), item['term']))
+        story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, 6))
     for item in data['outreach']:
-        lines = [esc(item['context']) + '. ' + esc(item['description'])]
+        title = '<b>' + link(item['title'], item['url']) + '</b>'
         if item.get('authors'):
-            lines.insert(0, esc(item['authors']) + '.')
+            title += ' · ' + esc(item['authors']) + '.'
+        description = esc(item['context']) + '. ' + esc(item['description'])
         if item.get('linkLabel'):
-            lines.append(link(item['linkLabel'], item['url']))
-        story.append(entry('<b>' + link(item['title'], item['url']) + '</b>', item['date'], lines))
+            description += ' ' + link(item['linkLabel'], item['url'])
+        story.append(entry(title, item['date'], [description], gap=7))
+    story.append(PageBreak())
 
-    story.append(p('For my blogs on formalisation and AI safety, see Mathematics and AI projects.'))
-
-    story.append(heading('Talks, seminars, and posters'))
+    story.append(SectionHeading('Talks, seminars, and posters'))
     for item in data['talks']:
-        lines = [esc(item['kind']) + '. ' + esc(item['event']) + '; ' + esc(item['location']) + '.']
-        if item.get('links'):
-            lines[0] += ' &nbsp; | &nbsp; ' + ' &nbsp; | &nbsp; '.join(
-                link(resource['label'], urljoin(profile['siteUrl'], resource['url']))
-                for resource in item['links']
-            )
-        story.append(entry('<b>' + esc(item['title']) + '</b>', item['date'], lines, gap=9))
+        details = f"{esc(item['kind'])}. {esc(item['event'])}, {esc(item['location'])}."
+        for resource in item.get('links', []):
+            details += ' &nbsp; | &nbsp; ' + link(resource['label'], urljoin(profile['siteUrl'], resource['url']))
+        story.append(entry('<b>' + esc(item['title']) + '</b>', item['date'], [details], gap=5))
 
-    for index, item in enumerate(data['awards']):
-        description = esc(item['description'])
+    story.append(SectionHeading('Honors and awards'))
+    for item in data['awards']:
         if item['description'] == thesis['nomination']:
-            description = '<i>' + description + '</i>'
-        award = [
-            dated('<b>' + esc(item['title']) + '</b>', item['date']),
-            p(description),
-            Spacer(1, 8),
-        ]
-        if index == 0:
-            award.insert(0, heading('Honors and awards'))
-        story.append(KeepTogether(award))
+            continue
+        text = f"<b>{esc(item['title'])}</b> · {esc(item['description'])}"
+        story.append(entry(text, item['date'], [], gap=4))
 
-    story.append(heading('Mathematics and AI projects'))
-    blogs = [data['mathAiFeaturedPost']] if data.get('mathAiFeaturedPost') else []
-    blogs.extend(data.get('mathAiAdditionalPosts', []))
-    for blog in blogs:
-        story.append(KeepTogether([
-            p('<b>' + link(blog['title'], blog['url']) + '</b>'),
-            p(esc(blog['subtitle']), SUBTITLE),
-            p(esc(blog['description'])),
-            Spacer(1, 9),
-        ]))
-
+    story.append(SectionHeading('Mathematics and software'))
     for item in data['mathAi']:
-        lines = []
-        if item.get('authors'):
-            lines.append(esc(item['authors']) + '.')
-        lines.append(esc(item['description']))
-        resources = [resource for resource in item.get('links', []) if not resource.get('websiteOnly')]
-        if resources:
-            lines.append(' &nbsp; | &nbsp; '.join(link(x['label'], x['url']) for x in resources))
-        title = link(item['title'], item['url']) if item.get('url') else esc(item['title'])
-        story.append(KeepTogether([p('<b>' + title + '</b>')] + [p(line) for line in lines] + [Spacer(1, 9)]))
-
-    if data.get('mathAiOngoing'):
-        story.append(heading('Ongoing work'))
-        paragraphs = [
-            ''.join(link(part['text'], part['href']) if part.get('href') else esc(part['text']) for part in item['parts'])
-            for item in data['mathAiOngoing']
-        ]
-        story.append(p(' '.join(paragraphs)))
-        story.append(Spacer(1, 9))
+        title = '<b>' + link(item['title'], item['url']) + '</b>'
+        resources = [v for v in item['links'] if not v.get('websiteOnly')]
+        links = ' &nbsp; | &nbsp; '.join(link(x['label'], x['url']) for x in resources)
+        title_row = row(title, links, 128, RIGHT) if links else p(title)
+        story.append(KeepTogether([title_row, p(esc(item.get('cvDescription', item['description']))), Spacer(1, 5)]))
 
     patent = data['patent']
-    story.append(KeepTogether([heading('Patent'), p('<b>' + esc(patent['title']) + '</b>'), p('Patent record: ' + esc(patent['number']) + '.'), Spacer(1, 4)]))
+    story.append(SectionHeading('Patent'))
+    story.append(dated('<b>' + esc(patent['title']) + '</b>', patent['number']))
+    story.append(SectionHeading('Relevant coursework'))
+    story.append(p(' · '.join(esc(course) for course in data['courses']) + '.'))
 
-    story.append(heading('Relevant coursework'))
-    story.append(p('; '.join(esc(course) for course in data['courses']) + '.'))
+    story.append(SectionHeading('AI safety and open problems'))
+    for item in data['upcomingProgrammes']:
+        title = link(item['title'], item['url']) + ', ' + esc(item['location'])
+        story.append(dated(title, item['dates'] + ' (upcoming)'))
+    blogs = [data['mathAiFeaturedPost'], *data.get('mathAiAdditionalPosts', [])]
+    writing = ' &nbsp; · &nbsp; '.join(link(item['title'], item['url']) for item in blogs)
+    story.extend([Spacer(1, 4), p('<b>Writing</b> &nbsp; ' + writing),
+                  Spacer(1, 4), p(rich(data['openContexts']))])
+
+    stream = BytesIO()
+    doc = CVDocument(stream, profile)
+    doc.build(story)
+    if doc.page > 2:
+        raise ValueError(f'CV spans {doc.page} pages. Shorten the content before replacing the two-page PDF.')
     output.parent.mkdir(parents=True, exist_ok=True)
-    CVDocument(str(output), profile).build(story)
+    output.write_bytes(stream.getvalue())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=Path('content/academic-profile.json'))
     parser.add_argument('--output', type=Path, default=Path('output/pdf/durgesh-kumar-cv.pdf'))
     args = parser.parse_args()
-    with args.data.open(encoding='utf-8') as handle:
-        data = json.load(handle)
-    build(data, args.output)
+    build(json.loads(args.data.read_text(encoding='utf-8')), args.output)
     print(args.output.resolve())
+
 
 if __name__ == '__main__':
     main()

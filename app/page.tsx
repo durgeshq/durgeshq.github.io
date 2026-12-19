@@ -68,10 +68,7 @@ export default function AboutPage() {
         {publications.map((paper) => (
           <PublicationEntry key={paper.id} paper={paper} headingLevel={3} />
         ))}
-      </section>
-      <section className="home-section thesis-section" aria-labelledby="thesis-heading">
-        <h2 id="thesis-heading">Thesis</h2>
-        <ThesisEntry />
+        <ThesisEntry headingLevel={3} />
       </section>
       <section className="home-section" aria-labelledby="outreach-heading">
         <div className="section-heading">

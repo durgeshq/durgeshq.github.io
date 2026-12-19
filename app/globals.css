@@ -323,13 +323,8 @@ h3 {
   color: var(--text);
   font-size: 14px;
 }
-.thesis-section > h2 {
-  margin-bottom: 18px;
-}
 .entry-meta { margin-bottom: 8px; }
 .breadcrumb { margin-bottom: 22px; }
-.thesis-title { margin-bottom: 8px; }
-.thesis-entry h2 { font-size: 25px; }
 .thesis-nomination { font-size: 14px; }
 .highlight-list {
   list-style: none;

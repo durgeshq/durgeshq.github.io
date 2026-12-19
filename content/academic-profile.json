@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=22625e27cba6",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -87,7 +87,14 @@
       "venue": "Applied Category Theory (ACT) 2026",
       "url": "https://arxiv.org/abs/2603.27614",
       "venueUrl": "https://actconf2026.github.io/accepted.html",
+      "cvStatus": "Accepted at Applied Category Theory (ACT) 2026, Tallinn, Estonia.",
       "status": "Accepted to the 9th International Conference on Applied Category Theory, Tallinn, Estonia, July 2026."
+    },
+    {
+      "id": "chiral-involutive-categories",
+      "title": "Chiral Involutive Categories and Dagger Linearly Distributive Categories",
+      "authors": "Robin Cockett, Durgesh Kumar, and Priyaa Varshinee Srinivasan",
+      "status": "In preparation for Quantum Physics and Logic (QPL) 2027."
     }
   ],
   "thesis": {
@@ -97,6 +104,7 @@
     "institution": "University of Calgary",
     "year": "2026",
     "supervisor": "Robin Cockett",
+    "supervisorUrl": "https://en.wikipedia.org/wiki/Robin_Cockett",
     "nomination": "Nominated by the thesis committee for a national award.",
     "url": "https://cspages.ucalgary.ca/~robin/Theses/ucalgary_2026_kumar_durgesh.pdf",
     "localUrl": "/thesis/durgesh-kumar-msc-thesis.pdf"
@@ -340,6 +348,7 @@
       "id": "inverse-galois",
       "title": "Inverse Galois Problem",
       "url": "https://competition.sair.foundation/competitions/igp24/overview",
+      "cvDescription": "Team Dirac placed 14th in the SAIR Foundation’s competition. I proposed mathematical structures for the team’s polynomial search.",
       "description": "We (Team Dirac) participated in the Inverse Galois Problem Competition, organised by the SAIR Foundation, and finished in 14th place.",
       "links": [
         {
@@ -361,6 +370,7 @@
       "id": "sheaf-calculator",
       "title": "what's my sheaf?",
       "url": "https://durgeshq.github.io/sheaf/",
+      "cvDescription": "An interactive calculator that tests whether an empirical model admits a global distribution.",
       "description": "A global section calculator for empirical models based on Abramsky and Brandenburger’s sheaf-theoretic formalism of contextuality.",
       "links": [
         {
@@ -370,30 +380,15 @@
       ]
     }
   ],
-  "mathAiOngoing": [
-    {
-      "id": "acc-challenge",
-      "parts": [
-        { "text": "We (Team Dirac) are currently working on the " },
-        {
-          "text": "Andrews–Curtis Conjecture (ACC) Challenge",
-          "href": "https://competition.sair.foundation/competitions/acc/overview"
-        },
-        { "text": ", organised by the SAIR Foundation, and hovering in the top 10 across the competition categories (" },
-        {
-          "text": "leaderboard",
-          "href": "https://competition.sair.foundation/competitions/acc/leaderboard"
-        },
-        { "text": ")." }
-      ]
-    },
-    {
-      "id": "ai4gr",
-      "parts": [
-        { "text": "We also have an ongoing project on formalising some results in mathematical general relativity in Lean, and a project exploring some computational evidence in the Indus script." }
-      ]
-    }
+  "openContexts": [
+    { "text": "I contribute to the " },
+    { "text": "OpenContexts", "href": "https://github.com/durgeshq/open-contexts" },
+    { "text": " project." }
   ],
+  "cv": {
+    "focus": "Category theory, categorical quantum mechanics and contextuality.",
+    "thesisSummary": "I constructed examples in which the copyable elements of a dagger cosemigroup do not span the underlying Lefschetz space, ruling out a conjectured equivalence."
+  },
   "courses": [
     "Measure Theory",
     "Algebraic Topology",

@@ -5,7 +5,7 @@ import { sectionMetadata } from "../site-metadata";
 
 export const metadata = sectionMetadata(
   "Publications",
-  "Publications in category theory, with a separate section for the master's thesis.",
+  "Papers, manuscripts, and Durgesh Kumar's master's thesis in category theory.",
 );
 
 export default function PublicationsPage() {
@@ -16,11 +16,8 @@ export default function PublicationsPage() {
         {publications.map((paper) => (
           <PublicationEntry key={paper.id} paper={paper} />
         ))}
-      </div>
-      <section className="content-section thesis-section" aria-labelledby="thesis-heading">
-        <h2 id="thesis-heading">Thesis</h2>
         <ThesisEntry />
-      </section>
+      </div>
       <section className="content-section" aria-labelledby="work-in-progress-heading">
         <h2 id="work-in-progress-heading">Work in progress</h2>
         <p>{workInProgress.map((part) => part.text).join("")}</p>

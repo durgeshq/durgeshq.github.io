@@ -13,7 +13,7 @@ export const {
   mathAiFeaturedPost,
   mathAiAdditionalPosts,
   mathAi,
-  mathAiOngoing,
+  openContexts,
   workInProgress,
 } = academicProfile;
 

@@ -1,11 +1,10 @@
-import { Fragment } from "react";
-import { mathAi, mathAiIntro, mathAiOngoing } from "../content";
+import { mathAi, mathAiIntro, openContexts } from "../content";
 import { BlogPosts } from "../components/blog-posts";
 import { sectionMetadata } from "../site-metadata";
 
 export const metadata = sectionMetadata(
   "Math–AI",
-  "Writing and ongoing work in AI for mathematics, verification in Lean, and AI safety.",
+  "Projects in quantum contextuality and mathematics, with writing on formal verification and AI safety.",
 );
 
 export default function MathAiPage() {
@@ -29,18 +28,11 @@ export default function MathAiPage() {
             )}
           </section>
         ))}
-        <section className="math-ai-entry" aria-labelledby="math-ai-ongoing-heading">
-          <h2 id="math-ai-ongoing-heading">Ongoing work</h2>
-          <p>
-            {mathAiOngoing.map((entry, entryIndex) => (
-              <Fragment key={entry.id}>
-                {entryIndex > 0 && " "}
-                {entry.parts.map((part, index) => "href" in part && part.href
-                  ? <a key={index} href={part.href}>{part.text}</a>
-                  : part.text)}
-              </Fragment>
-            ))}
-          </p>
+        <section className="math-ai-entry" aria-labelledby="open-problems-heading">
+          <h2 id="open-problems-heading">Open problems</h2>
+          <p>{openContexts.map((part, index) => part.href
+            ? <a key={index} href={part.href}>{part.text}</a>
+            : part.text)}</p>
         </section>
       </div>
     </article>

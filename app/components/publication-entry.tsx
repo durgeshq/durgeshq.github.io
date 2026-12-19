@@ -10,14 +10,16 @@ export function PublicationEntry({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="publication-entry">
-      <p className="publication-meta">{paper.venue}</p>
-      <Heading><a href={paper.url}>{paper.title}</a></Heading>
+      <p className="publication-meta">{paper.venue ?? "Manuscript"}</p>
+      <Heading>{paper.url ? <a href={paper.url}>{paper.title}</a> : paper.title}</Heading>
       <p className="publication-authors"><span className="author-names">{paper.authors}</span></p>
       <p className="publication-summary">{paper.status}</p>
-      <p className="resource-links">
-        <a href={paper.url}>Paper</a>
-        <a href={paper.venueUrl}>Conference listing</a>
-      </p>
+      {(paper.url || paper.venueUrl) && (
+        <p className="resource-links">
+          {paper.url && <a href={paper.url}>Paper</a>}
+          {paper.venueUrl && <a href={paper.venueUrl}>Conference listing</a>}
+        </p>
+      )}
     </article>
   );
 }
