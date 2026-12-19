@@ -14,7 +14,12 @@ function InlineText({ parts }: { parts: { text: string; href?: string }[] }) {
 }
 
 export default function MathAiPage() {
-  const [affine, iliad] = upcomingProgrammes;
+  const attendance = mathAi.attendance.map((part) => {
+    if (part.text !== undefined) return part;
+    const programme = upcomingProgrammes.find((item) => item.id === part.programme);
+    if (!programme) throw new Error(`Unknown programme: ${part.programme}`);
+    return { text: programme.title, href: programme.url };
+  });
 
   return (
     <article className="math-ai-page">
@@ -22,9 +27,7 @@ export default function MathAiPage() {
         <h1>Math–AI</h1>
       </header>
       <p>
-        {mathAi.introduction} In January 2027, I’ll attend the{" "}
-        <a href={affine.url}>{affine.title}</a>, followed by the{" "}
-        <a href={iliad.url}>{iliad.title}</a> in February.{" "}
+        {mathAi.introduction} <InlineText parts={attendance} />{" "}
         <InlineText parts={mathAi.blog} />
       </p>
       <p>{mathAi.perspective}</p>

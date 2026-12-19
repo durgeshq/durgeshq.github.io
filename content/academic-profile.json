@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=020c48f59af2",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=500391448be8",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -119,6 +119,7 @@
   },
   "upcomingProgrammes": [
     {
+      "id": "affine",
       "title": "AFFINE Superintelligence Alignment Seminar",
       "url": "https://www.affine.org/program/",
       "dates": "4–29 January 2027",
@@ -126,6 +127,7 @@
       "description": "A residency on aligning superintelligent AI, with peer teaching and discussions with mentors."
     },
     {
+      "id": "iliad",
       "title": "Iliad Intensive",
       "url": "https://www.iliad.ac/intensive",
       "dates": "1–26 February 2027",
@@ -358,6 +360,13 @@
   ],
   "mathAi": {
     "introduction": "I’m concerned about how quickly artificial intelligence is advancing. As a mathematician, I’m exploring how I can contribute to the responsible development and use of AI.",
+    "attendance": [
+      { "text": "In this regard, I’ll attend the " },
+      { "programme": "affine" },
+      { "text": " in January 2027 and the " },
+      { "programme": "iliad" },
+      { "text": " in February." }
+    ],
     "blog": [
       { "text": "I also write a " },
       { "text": "blog on AI safety", "href": "https://contextuality.substack.com/" },

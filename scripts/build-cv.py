@@ -153,9 +153,12 @@ def entries(data):
 
     section('Math–AI')
     ai = data['mathAi']
-    add('textrow', tex(ai['introduction']) + ' ' + rich(ai['blog']))
+    programme_links = {p['id']: link(p['title'], p['url']) for p in data['upcomingProgrammes']}
+    attendance = ''.join(programme_links[part['programme']] if 'programme' in part else tex(part['text'])
+                         for part in ai['attendance'])
+    add('textrow', ' '.join([tex(ai['introduction']), attendance, rich(ai['blog'])]))
     for paragraph in [tex(ai['perspective']), rich(ai['projects'])]:
-        lines.append(r'\vspace{5bp}')
+        lines.append(r'\vspace{4bp}')
         add('textrow', paragraph)
 
     return '\n'.join(lines) + '\n'
