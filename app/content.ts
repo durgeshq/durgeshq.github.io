@@ -9,6 +9,7 @@ export const {
   thesis,
   outreach,
   talks,
+  blogArchiveUrl,
   mathAiFeaturedPost,
   mathAiAdditionalPosts,
   mathAi,

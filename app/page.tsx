@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { profile, publications, outreach, mathAiFeaturedPost, mathAiAdditionalPosts, upcomingProgrammes } from "./content";
+import { profile, publications, outreach, upcomingProgrammes } from "./content";
 import { AboutStatement } from "./components/about-statement";
+import { SelectedBlogPosts } from "./components/blog-posts";
 import { PublicationEntry } from "./components/publication-entry";
 import { ThesisEntry } from "./components/thesis-entry";
 
@@ -84,12 +85,13 @@ export default function AboutPage() {
           </li>
         </ul>
         <p className="supporting-text">
-          I also write about <a href={mathAiFeaturedPost.url}>AI safety</a> and <a href={mathAiAdditionalPosts[0].url}>formalisation</a>. My projects are on the <a href="/math-ai/">Math–AI page</a>.
+          My projects are on the <a href="/math-ai/">Math–AI page</a>.
         </p>
         <p className="supporting-text">
           Further teaching experience and activities are in my <a href={profile.cvUrl}>CV</a>.
         </p>
       </section>
+      <SelectedBlogPosts />
     </article>
   );
 }

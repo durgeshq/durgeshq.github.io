@@ -22,7 +22,7 @@ Open the local address printed by the server.
 - `content/academic-profile.json`: shared profile, About statement, publication, thesis, education, research, teaching, outreach, talks, awards, and Math–AI projects.
 - `app/content.ts`: website exports of the shared data.
 - `app/components/about-statement.tsx`: renders the exact shared About paragraphs, including Robin Cockett’s Wikipedia link and both TalTech research group links.
-- `app/components/blog-posts.tsx` lists the two posts on Outreach & teaching. The CV links to both under Outreach and Exposition.
+- `app/components/blog-posts.tsx` lists the two selected posts on About and Math–AI, with their full descriptions on Outreach & teaching. Each list ends with a link to the Substack archive. The website uses each post’s `topic` and the CV keeps its separate `cvLabel`.
 - `app/components/thesis-entry.tsx`: the shared thesis title (linked directly to the university PDF), degree details, supervisor, nomination, and university-hosted PDF link used on About and Publications.
 - `app/publications/page.tsx` lists the ACT paper, the manuscript in preparation for QPL 2027 and the master’s thesis under Publications.
 - `app/outreach-teaching/page.tsx`: Linear Actegories and Applied Category Theory highlights, followed by both blog posts; the full teaching history is in the CV.

@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=86ce172f97d5",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=c76e59ccbabb",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -46,9 +46,14 @@
       {
         "text": " groups at TalTech."
       }
+    ],
+    [
+      {
+        "text": "Lately, I have also been looking at AI safety and alignment."
+      }
     ]
   ],
-  "cvResearchInterests": "I study category theory and quantum foundations. My master’s research explored the relationship between orthonormal bases and copyable elements of Frobenius algebras in infinite dimensions.",
+  "cvResearchInterests": "Category theory, quantum foundations, AI safety",
   "education": [
     {
       "institution": "University of Calgary",
@@ -333,8 +338,10 @@
     "title": "System to Integrate Driving License Validation in Vehicular Control",
     "number": "3408/DEL/2012"
   },
+  "blogArchiveUrl": "https://contextuality.substack.com/archive",
   "mathAiFeaturedPost": {
     "title": "Heisenberg meets Anju",
+    "topic": "Quantum foundations and AI safety",
     "cvLabel": "AI safety",
     "subtitle": "Notion of agents in quantum foundations and artificial intelligence",
     "description": "This post explores how the notion of agents in extended Wigner’s friend scenarios in quantum foundations can add nuance to agentic frameworks in AI safety.",
@@ -343,6 +350,7 @@
   "mathAiAdditionalPosts": [
     {
       "title": "In programmes we trust: A categorical perspective",
+      "topic": "Proof verification in Lean",
       "cvLabel": "formalisation",
       "subtitle": "A (very) short sketch of the Curry-Howard-Lambek isomorphism",
       "description": "This post explores the trustworthiness of Lean certifications of AI-assisted (and AI-driven!) mathematics by giving a categorical account of the Curry–Howard–Lambek correspondence.",

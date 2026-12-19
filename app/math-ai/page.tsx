@@ -1,4 +1,5 @@
 import { mathAi, upcomingProgrammes } from "../content";
+import { SelectedBlogPosts } from "../components/blog-posts";
 import { sectionMetadata } from "../site-metadata";
 
 export const metadata = sectionMetadata(
@@ -28,6 +29,7 @@ export default function MathAiPage() {
       </p>
       <p>{mathAi.perspective}</p>
       <p><InlineText parts={mathAi.projects} /></p>
+      <SelectedBlogPosts />
     </article>
   );
 }
