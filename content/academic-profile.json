@@ -3,8 +3,8 @@
     "name": "Durgesh Kumar",
     "firstName": "Durgesh",
     "email": "durgesh.kumar@ucalgary.ca",
-    "github": "https://github.com/durgeshcats661-collab",
-    "siteUrl": "https://durgeshcats661-collab.github.io",
+    "github": "https://github.com/durgeshq",
+    "siteUrl": "https://durgeshq.github.io",
     "cvUrl": "/cv/durgesh-kumar-cv.pdf",
     "websitePublished": true,
     "photo": {
@@ -353,14 +353,14 @@
         },
         {
           "label": "Code",
-          "url": "https://github.com/ash9241/team-dirac-igp24"
+          "url": "https://github.com/durgeshq/team-dirac-igp24"
         }
       ]
     },
     {
       "id": "sheaf-calculator",
       "title": "what's my sheaf?",
-      "url": "https://durgeshcats661-collab.github.io/sheaf/",
+      "url": "https://durgeshq.github.io/sheaf/",
       "description": "A global section calculator for empirical models based on Abramsky and Brandenburger’s sheaf-theoretic formalism of contextuality.",
       "links": []
     }
