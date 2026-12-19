@@ -85,7 +85,8 @@ def entries(data):
 
     section('Research Experience')
     for prog in data['upcomingProgrammes']:
-        item(link(prog['title'], prog['url']), prog['dates'] + ' (upcoming)',
+        title = r'\programmetitle{' + link(prog['title'], prog['url']) + '}'
+        item(title, prog['dates'] + ' (upcoming)',
              tex(prog['location'] + '. ' + prog.get('cvDescription', prog['description'])))
     for role in data['research']:
         details = [tex(role['institution'] + ', ' + role['location'] + '.')]

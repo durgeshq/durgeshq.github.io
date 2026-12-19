@@ -22,8 +22,8 @@ export default function MathAiPage() {
       </header>
       <p>
         {mathAi.introduction} In January 2027, I’ll attend the{" "}
-        <a href={affine.url}>{affine.title}</a>, followed by the{" "}
-        <a href={iliad.url}>{iliad.title}</a> in February.{" "}
+        <a className="programme-link" href={affine.url}>{affine.title}</a>, followed by the{" "}
+        <a className="programme-link" href={iliad.url}>{iliad.title}</a> in February.{" "}
         <InlineText parts={mathAi.blog} />
       </p>
       <p>{mathAi.perspective}</p>
