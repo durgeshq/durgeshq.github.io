@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=070e8b4a7a87",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=fedc7015eb61",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -41,7 +41,7 @@
       },
       {
         "text": "Logic and Semantics",
-        "href": "https://cs.ioc.ee/lsg/"
+        "href": "https://taltech.ee/en/department-of-software-science/cooperation/trustworthy-software-technologies"
       },
       {
         "text": " groups at TalTech."
@@ -139,7 +139,7 @@
         },
         {
           "name": "Logic and Semantics",
-          "url": "https://cs.ioc.ee/lsg/"
+          "url": "https://taltech.ee/en/department-of-software-science/cooperation/trustworthy-software-technologies"
         }
       ]
     },
@@ -168,7 +168,7 @@
     {
       "id": "linear-actegories",
       "title": "Linear Actegories",
-      "url": "https://golem.ph.utexas.edu/category/2023/09/linear_actegories.html",
+      "url": "https://golem.ph/category/2023/09/linear_actegories.html",
       "date": "September 2023",
       "context": "n-Category Café",
       "authors": "Paige Frederick, Durgesh Kumar, and Fabian Wiesner",

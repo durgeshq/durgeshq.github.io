@@ -47,7 +47,7 @@ python3 scripts/build-cv.py --data content/academic-profile.json --output output
 cp output/pdf/durgesh-kumar-cv.pdf public/cv/durgesh-kumar-cv.pdf
 ```
 
-After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check all three rendered pages and the links. The CV uses Georgia, burgundy headings and links, the full About text, and absolute links to talk materials based on `profile.siteUrl`.
+After rebuilding, run `shasum -a 256 public/cv/durgesh-kumar-cv.pdf` and update the `?v=` value in `profile.cvUrl`. Check all three rendered pages and the links. The CV uses Georgia in black on white. Thin underlines identify clickable text. The CV lists AFFINE and Iliad once each under Research experience. Talk materials use absolute links based on `profile.siteUrl`.
 
 ## GitHub Pages
 

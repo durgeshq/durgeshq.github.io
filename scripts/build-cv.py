@@ -21,12 +21,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle
 
-# Match the website palette; descriptive prose stays dark and metadata grey.
-INK = colors.HexColor('#171717')
-MUTED = colors.HexColor('#686868')
-LINK_COLOR = '#8a2d3b'
-BURGUNDY = colors.HexColor(LINK_COLOR)
-RULE = colors.HexColor('#e6e6e6')
+# The CV is black on white. Fine underlines keep links visible in print.
+INK = colors.black
 PAGE_W, PAGE_H = A4
 MARGIN_X, MARGIN_TOP, MARGIN_BOTTOM = 43, 37, 42
 CONTENT_W = PAGE_W - 2 * MARGIN_X
@@ -50,18 +46,18 @@ def register_fonts():
 
 FONT, BOLD, ITALIC, BOLD_ITALIC = register_fonts()
 BODY = ParagraphStyle('Body', fontName=FONT, fontSize=10.5, leading=13.5, textColor=INK, spaceAfter=0, allowWidows=0, allowOrphans=0)
-SUBTITLE = ParagraphStyle('Subtitle', parent=BODY, fontName=ITALIC, textColor=MUTED)
+SUBTITLE = ParagraphStyle('Subtitle', parent=BODY, fontName=ITALIC)
 NAME = ParagraphStyle('Name', parent=BODY, fontName=BOLD, fontSize=25, leading=30, spaceAfter=3)
-SECTION = ParagraphStyle('Section', parent=BODY, fontName=BOLD, fontSize=12, leading=15, textColor=BURGUNDY, spaceBefore=10, spaceAfter=5, keepWithNext=True)
-DATE = ParagraphStyle('Date', parent=BODY, fontSize=10, leading=13.5, textColor=MUTED, alignment=TA_RIGHT)
-CONTACT = ParagraphStyle('Contact', parent=BODY, fontSize=9.5, leading=12.5, textColor=MUTED, spaceBefore=6)
+SECTION = ParagraphStyle('Section', parent=BODY, fontName=BOLD, fontSize=12, leading=15, spaceBefore=10, spaceAfter=5, keepWithNext=True)
+DATE = ParagraphStyle('Date', parent=BODY, fontSize=10, leading=13.5, alignment=TA_RIGHT)
+CONTACT = ParagraphStyle('Contact', parent=BODY, fontSize=9.5, leading=12.5, spaceBefore=6)
 
 def esc(value):
     return escape(str(value))
 
 def link(label, url):
     safe_url = escape(url, {'"': '&quot;'})
-    return f'<a href="{safe_url}" color="{LINK_COLOR}">{esc(label)}</a>'
+    return f'<a href="{safe_url}"><u width="0.24" offset="-2.2">{esc(label)}</u></a>'
 
 def p(text, style=BODY):
     return Paragraph(text, style)
@@ -93,11 +89,11 @@ class CVDocument(BaseDocTemplate):
         self.addPageTemplates(PageTemplate(id='cv', frames=frame, onPage=self.decorate))
     def decorate(self, canvas, doc):
         canvas.saveState()
-        canvas.setStrokeColor(RULE)
-        canvas.setLineWidth(0.4)
+        canvas.setStrokeColor(INK)
+        canvas.setLineWidth(0.22)
         canvas.line(MARGIN_X, 31, PAGE_W - MARGIN_X, 31)
         canvas.setFont(FONT, 8)
-        canvas.setFillColor(MUTED)
+        canvas.setFillColor(INK)
         canvas.drawString(MARGIN_X, 19, self.profile['name'])
         canvas.drawRightString(PAGE_W - MARGIN_X, 19, str(doc.page))
         canvas.restoreState()
