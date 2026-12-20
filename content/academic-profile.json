@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=d1dac1f422d4",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=0ec0a0d1a988",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -140,8 +140,8 @@
     "institution": "Dirac Labs",
     "location": "Madison, USA (remote)",
     "dates": "Jul–Nov 2026",
-    "summary": "Team Dirac placed 14th worldwide in SAIR’s Inverse Galois Problem competition. I also analysed sign sequences in the Indus script.",
-    "detailsUrl": "/math-ai/#dirac-labs"
+    "summary": "Team Dirac placed 14th worldwide in SAIR’s Inverse Galois Problem competition. For details on my other projects, including my work on the Indus script,",
+    "linkLabel": "see my GitHub"
   },
   "research": [
     {

@@ -91,7 +91,7 @@ def entries(data):
     job = data['consultancy']
     item(tex(job['role']), job['dates'],
          tex(job['institution'] + ', ' + job['location'] + '.'),
-         tex(job['summary']) + r'\enspace \hyperlink{dirac-labs}{Project details (p. 2)}')
+         tex(job['summary']) + ' ' + link(job['linkLabel'], p['github']) + '.')
     for role in data['research']:
         details = [tex(role['institution'] + ', ' + role['location'] + '.')]
         details.extend(tex(d) for d in role['details'])
@@ -161,8 +161,7 @@ def entries(data):
     attendance = ''.join(programme_links[part['programme']] if 'programme' in part else tex(part['text'])
                          for part in ai['attendance'])
     add('textrow', ' '.join([tex(ai['introduction']), attendance, rich(ai['blog'])]))
-    projects = r'\hypertarget{dirac-labs}{}' + rich(ai['consultancyProjects'])
-    for paragraph in [tex(ai['perspective']), projects, rich(ai['projects'])]:
+    for paragraph in [tex(ai['perspective']), rich(ai['consultancyProjects']), rich(ai['projects'])]:
         lines.append(r'\vspace{4bp}')
         add('textrow', paragraph)
 
