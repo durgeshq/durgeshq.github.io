@@ -27,7 +27,8 @@ Open the local address printed by the server.
 - `app/publications/page.tsx` lists the ACT paper, the manuscript in preparation for QPL 2027 and the master’s thesis under Publications.
 - `app/outreach-teaching/page.tsx`: Linear Actegories and Applied Category Theory highlights, followed by both blog posts; the full teaching history is in the CV.
 - `app/talks/page.tsx`: talks and posters, including the FMCS 2025/2024 slide links, Alberta Mathematical Dialogues slides, and Quantum Horizons poster download. Material links come from each talk's `links` array in the shared JSON and consistently use **Slides (PDF)** or **Poster (PDF)**. Apply this convention to future entries too.
-- `app/math-ai/page.tsx` and the last section of the CV share the three paragraphs in `mathAi`. The attendance sentence links to AFFINE and Iliad by programme ID. Both names and URLs come from `upcomingProgrammes`, which also supplies the CV’s Research Experience entries.
+- `app/math-ai/page.tsx` and the last section of the CV share the paragraphs in `mathAi`. The attendance sentence links to AFFINE and Iliad by programme ID. Both names and URLs come from `upcomingProgrammes`, which also supplies the CV’s programme entries.
+- The homepage and CV share the Dirac Labs role in `consultancy` under Research Experience and Employment. Project details link to the Math–AI page on the site and to the corresponding paragraph on page 2 in the PDF.
 - `public/cv/durgesh-kumar-cv.pdf` is the downloadable two-page academic CV. All site links use `profile.cvUrl` with the first 12 characters of the PDF’s SHA-256 hash as the version.
 - `public/papers/chiral-involutive-categories-draft.pdf` is the QPL 2027 draft linked from the CV, About and Publications. A later revision can replace this file without changing the link.
 - `public/thesis/durgesh-kumar-msc-thesis.pdf`: thesis from the university-hosted public copy.

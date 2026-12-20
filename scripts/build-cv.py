@@ -83,11 +83,15 @@ def entries(data):
     section('Relevant Coursework')
     add('textrow', tex(', '.join(data['courses']) + '.'))
 
-    section('Research Experience')
+    section('Research Experience and Employment')
     for prog in data['upcomingProgrammes']:
         title = r'\programmetitle{' + link(prog['title'], prog['url']) + '}'
         item(title, prog['dates'] + ' (upcoming)',
              tex(prog['location'] + '. ' + prog.get('cvDescription', prog['description'])))
+    job = data['consultancy']
+    item(tex(job['role']), job['dates'],
+         tex(job['institution'] + ', ' + job['location'] + '.'),
+         tex(job['summary']) + r'\enspace \hyperlink{dirac-labs}{Project details (p. 2)}')
     for role in data['research']:
         details = [tex(role['institution'] + ', ' + role['location'] + '.')]
         details.extend(tex(d) for d in role['details'])
@@ -157,7 +161,8 @@ def entries(data):
     attendance = ''.join(programme_links[part['programme']] if 'programme' in part else tex(part['text'])
                          for part in ai['attendance'])
     add('textrow', ' '.join([tex(ai['introduction']), attendance, rich(ai['blog'])]))
-    for paragraph in [tex(ai['perspective']), rich(ai['projects'])]:
+    projects = r'\hypertarget{dirac-labs}{}' + rich(ai['consultancyProjects'])
+    for paragraph in [tex(ai['perspective']), projects, rich(ai['projects'])]:
         lines.append(r'\vspace{4bp}')
         add('textrow', paragraph)
 

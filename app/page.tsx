@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { profile, publications, outreach, upcomingProgrammes } from "./content";
+import { profile, publications, outreach, upcomingProgrammes, consultancy } from "./content";
 import { AboutStatement } from "./components/about-statement";
 import { SelectedBlogPosts } from "./components/blog-posts";
 import { PublicationEntry } from "./components/publication-entry";
@@ -61,6 +61,19 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="home-section" aria-labelledby="experience-heading">
+        <div className="section-heading">
+          <h2 id="experience-heading">Research Experience and Employment</h2>
+        </div>
+        <p>
+          <strong>{consultancy.role}</strong> · {consultancy.dates}
+          <br />
+          {consultancy.institution}, {consultancy.location}
+        </p>
+        <p>
+          {consultancy.summary} <a href={consultancy.detailsUrl}>Project details</a>
+        </p>
       </section>
       <section className="home-section" aria-labelledby="publications-heading">
         <div className="section-heading">

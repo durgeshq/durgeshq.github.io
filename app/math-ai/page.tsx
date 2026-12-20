@@ -31,6 +31,7 @@ export default function MathAiPage() {
         <InlineText parts={mathAi.blog} />
       </p>
       <p>{mathAi.perspective}</p>
+      <p id="dirac-labs"><InlineText parts={mathAi.consultancyProjects} /></p>
       <p><InlineText parts={mathAi.projects} /></p>
       <SelectedBlogPosts />
     </article>

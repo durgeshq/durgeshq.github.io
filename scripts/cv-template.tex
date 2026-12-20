@@ -21,16 +21,16 @@
 \hyphenpenalty=10000
 
 % Small capitals at the left margin. Each entry and its details have their own inset.
-\newcommand{\sectiongap}{7.7bp}
-\newcommand{\entrygap}{4.4bp}
+\newcommand{\sectiongap}{5.1bp}
+\newcommand{\entrygap}{2.5bp}
 \newcommand{\cvpagebreak}{%
   \newpage
-  \renewcommand{\sectiongap}{5.1bp}%
-  \renewcommand{\entrygap}{2.5bp}%
+  \renewcommand{\sectiongap}{4.4bp}%
+  \renewcommand{\entrygap}{2.0bp}%
 }
 \newcommand{\cvtitle}[1]{\noindent\makebox[\linewidth][c]{\Large\scshape Curriculum Vit\ae{} -- #1}\par\vspace{-2bp}}
 \newcommand{\cvsection}[1]{\par\addvspace{\sectiongap}\textsc{#1}\par\nobreak\vspace{3.1bp}}
-\newcommand{\field}[2]{\par\begingroup\leftskip=27bp\makebox[66bp][l]{\textbf{#1:}}#2\par\endgroup\vspace{3bp}}
+\newcommand{\field}[2]{\par\begingroup\leftskip=27bp\makebox[66bp][l]{\textbf{#1:}}#2\par\endgroup\vspace{2bp}}
 \newcommand{\entry}[2]{\par\addvspace{\entrygap}\begingroup\leftskip=27bp\textbf{#1}\hfill\mbox{\textit{#2}}\par\endgroup\nobreak}
 \newcommand{\programmetitle}[1]{\textnormal{#1}}
 \newcommand{\detail}[1]{\par\begingroup\leftskip=36.8bp #1\par\endgroup}

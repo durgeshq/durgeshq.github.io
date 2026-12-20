@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=500391448be8",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=da238c73f9fb",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -135,6 +135,14 @@
       "description": "A funded programme for mathematicians looking at AI safety."
     }
   ],
+  "consultancy": {
+    "role": "Consultant in AI-Accelerated Mathematics",
+    "institution": "Dirac Labs",
+    "location": "Madison, USA (remote)",
+    "dates": "Jul–Nov 2026",
+    "summary": "Team Dirac placed 14th worldwide in SAIR’s Inverse Galois Problem competition. I also analysed sign sequences in the Indus script.",
+    "detailsUrl": "/math-ai/#dirac-labs"
+  },
   "research": [
     {
       "role": "Visiting Researcher",
@@ -373,16 +381,19 @@
       { "text": "." }
     ],
     "perspective": "At the same time, I believe that if we are able to maintain and enhance human agency and human understanding, this could be a golden age for foundational work in sciences by allowing cross pollination of ideas across varying degrees of expertise.",
-    "projects": [
-      { "text": "I was part of " },
+    "consultancyProjects": [
+      { "text": "At Dirac Labs, I proposed ways to construct polynomials with prescribed Galois groups. " },
       { "text": "Team Dirac", "href": "https://github.com/durgeshq/team-dirac-igp24" },
-      { "text": ", which " },
+      { "text": " " },
       { "text": "placed 14th worldwide", "href": "https://competition.sair.foundation/competitions/igp24/leaderboard" },
-      { "text": " in the " },
+      { "text": " in SAIR’s " },
       { "text": "Inverse Galois Problem competition", "href": "https://competition.sair.foundation/competitions/igp24/overview" },
-      { "text": ". I contribute to the " },
+      { "text": ". For Project Indus, I checked copper tablet transcriptions against photographs and studied sign order." }
+    ],
+    "projects": [
+      { "text": "I contribute to " },
       { "text": "OpenContexts", "href": "https://github.com/durgeshq/open-contexts" },
-      { "text": " project on quantum contextuality and occasionally build tools such as my " },
+      { "text": ", a project on quantum contextuality, and built a " },
       { "text": "sheaf calculator", "href": "https://durgeshq.github.io/sheaf/" },
       { "text": "." }
     ]
