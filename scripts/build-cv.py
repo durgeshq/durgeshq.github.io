@@ -90,7 +90,7 @@ def entries(data):
              tex(prog['location'] + '. ' + prog.get('cvDescription', prog['description'])))
     job = data['consultancy']
     item(tex(job['role']), job['dates'],
-         tex(job['institution'] + ', ' + job['location'] + '.'),
+         tex(job['institution'] + ', ' + job['location'] + '. ' + job['description']),
          tex(job['summary']) + ' ' + link(job['linkLabel'], p['github']) + '.')
     for role in data['research']:
         details = [tex(role['institution'] + ', ' + role['location'] + '.')]
@@ -161,7 +161,7 @@ def entries(data):
     attendance = ''.join(programme_links[part['programme']] if 'programme' in part else tex(part['text'])
                          for part in ai['attendance'])
     add('textrow', ' '.join([tex(ai['introduction']), attendance, rich(ai['blog'])]))
-    for paragraph in [tex(ai['perspective']), rich(ai['consultancyProjects']), rich(ai['projects'])]:
+    for paragraph in [tex(ai['perspective']), rich(ai['projects'])]:
         lines.append(r'\vspace{4bp}')
         add('textrow', paragraph)
 

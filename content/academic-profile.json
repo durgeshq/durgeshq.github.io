@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=0ec0a0d1a988",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=9822584ffa2b",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -140,7 +140,8 @@
     "institution": "Dirac Labs",
     "location": "Madison, USA (remote)",
     "dates": "Jul–Nov 2026",
-    "summary": "Team Dirac placed 14th worldwide in SAIR’s Inverse Galois Problem competition. For details on my other projects, including my work on the Indus script,",
+    "description": "I designed agentic harnesses for AI-assisted mathematics.",
+    "summary": "Team Dirac placed 14th worldwide in SAIR’s Inverse Galois Problem competition. I also analysed sign sequences in the Indus script. For other projects,",
     "linkLabel": "see my GitHub"
   },
   "research": [
@@ -381,19 +382,16 @@
       { "text": "." }
     ],
     "perspective": "At the same time, I believe that if we are able to maintain and enhance human agency and human understanding, this could be a golden age for foundational work in sciences by allowing cross pollination of ideas across varying degrees of expertise.",
-    "consultancyProjects": [
-      { "text": "At Dirac Labs, I proposed ways to construct polynomials with prescribed Galois groups. " },
-      { "text": "Team Dirac", "href": "https://github.com/durgeshq/team-dirac-igp24" },
-      { "text": " " },
-      { "text": "placed 14th worldwide", "href": "https://competition.sair.foundation/competitions/igp24/leaderboard" },
-      { "text": " in SAIR’s " },
-      { "text": "Inverse Galois Problem competition", "href": "https://competition.sair.foundation/competitions/igp24/overview" },
-      { "text": ". For Project Indus, I checked copper tablet transcriptions against photographs and studied sign order." }
-    ],
     "projects": [
-      { "text": "I contribute to " },
+      { "text": "I was part of " },
+      { "text": "Team Dirac", "href": "https://github.com/durgeshq/team-dirac-igp24" },
+      { "text": ", which " },
+      { "text": "placed 14th worldwide", "href": "https://competition.sair.foundation/competitions/igp24/leaderboard" },
+      { "text": " in the " },
+      { "text": "Inverse Galois Problem competition", "href": "https://competition.sair.foundation/competitions/igp24/overview" },
+      { "text": ". I contribute to the " },
       { "text": "OpenContexts", "href": "https://github.com/durgeshq/open-contexts" },
-      { "text": ", a project on quantum contextuality, and built a " },
+      { "text": " project on quantum contextuality and occasionally build tools such as my " },
       { "text": "sheaf calculator", "href": "https://durgeshq.github.io/sheaf/" },
       { "text": "." }
     ]
