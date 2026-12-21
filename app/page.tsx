@@ -72,7 +72,9 @@ export default function AboutPage() {
           {consultancy.institution}, {consultancy.location}
           <br />
           {consultancy.description} {consultancy.competitionResult} {consultancy.indusProject}{" "}
-          <a className="whitespace-nowrap" href={profile.github}>{consultancy.linkLabel}</a>
+          <span className="whitespace-nowrap">
+            {consultancy.linkPrefix} <a href={profile.github}>{consultancy.linkLabel}</a>
+          </span>
         </p>
       </section>
       <section className="home-section" aria-labelledby="publications-heading">
