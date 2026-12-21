@@ -5,7 +5,7 @@
     "email": "durgesh.kumar@ucalgary.ca",
     "github": "https://github.com/durgeshq",
     "siteUrl": "https://durgeshq.github.io",
-    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=9822584ffa2b",
+    "cvUrl": "/cv/durgesh-kumar-cv.pdf?v=f20668dd63a6",
     "websitePublished": true,
     "photo": {
       "src": "/images/durgesh-kumar-headshot.png",
@@ -141,8 +141,9 @@
     "location": "Madison, USA (remote)",
     "dates": "Jul–Nov 2026",
     "description": "I designed agentic harnesses for AI-assisted mathematics.",
-    "summary": "Team Dirac placed 14th worldwide in SAIR’s Inverse Galois Problem competition. I also analysed sign sequences in the Indus script. For other projects,",
-    "linkLabel": "see my GitHub"
+    "competitionResult": "This work helped Team Dirac place 14th worldwide in SAIR’s Inverse Galois Problem competition.",
+    "indusProject": "I also led a project analysing sign sequences in the Indus script.",
+    "linkLabel": "Details on GitHub"
   },
   "research": [
     {

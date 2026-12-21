@@ -91,7 +91,8 @@ def entries(data):
     job = data['consultancy']
     item(tex(job['role']), job['dates'],
          tex(job['institution'] + ', ' + job['location'] + '. ' + job['description']),
-         tex(job['summary']) + ' ' + link(job['linkLabel'], p['github']) + '.')
+         tex(job['competitionResult']),
+         tex(job['indusProject']) + r'\enspace ' + link(job['linkLabel'], p['github']))
     for role in data['research']:
         details = [tex(role['institution'] + ', ' + role['location'] + '.')]
         details.extend(tex(d) for d in role['details'])
