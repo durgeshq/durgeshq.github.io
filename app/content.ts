@@ -5,7 +5,6 @@ export const {
   profile,
   about,
   upcomingProgrammes,
-  consultancy,
   publications,
   thesis,
   outreach,
