@@ -80,9 +80,6 @@ def entries(data):
             details.append(escaped)
         item(tex(e['degree']), e['dates'], *details)
 
-    section('Relevant Coursework')
-    add('textrow', tex(', '.join(data['courses']) + '.'))
-
     section('Research Experience and Employment')
     for prog in data['upcomingProgrammes']:
         title = r'\programmetitle{' + link(prog['title'], prog['url']) + '}'
@@ -119,12 +116,12 @@ def entries(data):
          tex(thesis['degree'] + ', ' + thesis['institution'] + '. Supervised by ' + thesis['supervisor'] + '.'),
          r'\textit{' + tex(thesis['nomination']) + '}')
 
-    lines.append(r'\cvpagebreak')
     section('Teaching Experience')
     add('entry', tex(data['teachingRole'] + ', ' + data['teachingInstitution']), '')
     for t in data['teaching']:
         add('course', tex(t['courses']), date(t['term']))
 
+    lines.append(r'\cvpagebreak')
     section('Outreach and Exposition')
     for outreach in data['outreach']:
         details = []
@@ -155,6 +152,9 @@ def entries(data):
     section('Patent')
     patent = data['patent']
     item(tex(patent['title']), patent['number'])
+
+    section('Relevant Coursework')
+    add('textrow', tex(', '.join(data['courses']) + '.'))
 
     section('Math–AI')
     ai = data['mathAi']
